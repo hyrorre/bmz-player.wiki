@@ -30,3 +30,4 @@ Welcome to the bmz-player wiki!
     * score_best は PRIMARY KEY (chart_sha256, ln_policy, double_option, rule_mode) があるのに、同じ列の idx_score_best_chart も作っています。replay_slots や course_replay_slots も PK prefix と重なる index があります。小さい DB 要件なら精査して落とす価値があります。
   - [ ] network.db の retention を明示する
     * payload_json は成功時に空にしていますが、ir_score_jobs / ir_score_submissions 自体は増え続けます。network.db は score.db ほど厳密でなくてよいので、「成功済みは N 日または N 件で削除」「失敗/送信中だけ保持」みたいな pruning を入れる候補です。
+- [ ] コースランキングを course_scores 履歴から組み立てている
